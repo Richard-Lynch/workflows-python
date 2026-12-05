@@ -7,8 +7,8 @@ MAKEFLAGS += --no-builtin-rules --no-print-directory
 .PHONY: help lint release repo-check repo-apply
 # devkit-core's `dk` (behaviour: `make release`), pinned by commit with its tag in the comment;
 # renovate.json5's git-tags manager bumps both.
-# renovate: datasource=git-tags depName=Richard-Lynch/devkit-core packageName=https://github.com/Richard-Lynch/devkit-core version=v0.5.0
-DEVKIT_CORE_REF := e75c2d76e56536d0ae73551ee4878504fbf1af84
+# renovate: datasource=git-tags depName=Richard-Lynch/devkit-core packageName=https://github.com/Richard-Lynch/devkit-core version=v0.7.0
+DEVKIT_CORE_REF := fe91d7aaeed264a84e374d998359e06ff730f860
 
 help: ## list targets (`make` alone)
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | sed -E 's/:.*## /\t/' | expand -t 14
