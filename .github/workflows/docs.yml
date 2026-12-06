@@ -38,7 +38,7 @@ jobs:
           else
             echo "no gh-pages yet: mike creates it"
           fi
-      - uses: Richard-Lynch/workflows-python/.github/actions/devcontainer-run@fe093ff7deed679d2bb459867f3a4e00e661c903 # v3.2.1 (this repo's own action, pinned)
+      - uses: Richard-Lynch/workflows-python/.github/actions/devcontainer-run@621ece63821ad141e97e19b5f4862fb363abdee7 # v3.2.1 (this repo's own action, pinned)
         with:
           run: make docs-deploy VERSION=${{ inputs.version }} ALIAS=${{ inputs.alias }}
           env: |
