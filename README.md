@@ -34,6 +34,18 @@ unchanged (minor).
 Compose-based devcontainers (`dockerComposeFile`) are supported: `devcontainer-run` passes `imageName`
 and `push` to `devcontainers/ci` and never `cacheTo`, which breaks compose configs.
 
+## The gate reads its pull request (v4)
+
+The `gate` job holds `pull-requests: read` besides `contents: read, packages: read`: devkit-core's
+`dk release check-fragments` (template-core#117, in a library's `make check-core`) runs in the
+devcontainer with no `GITHUB_EVENT_PATH`, so it asks `gh api repos/<repo>/commits/<sha>/pulls` for
+the PR whose merge commit it is checking, and a private repo's token answers that only with this
+permission. A reusable workflow's job cannot hold more than its caller grants, and GitHub refuses
+to start the run otherwise, so **every caller of `python.yml` must add `pull-requests: read` to its
+`permissions`** (template-core's `core.yml` and `<stack>.yml` callers do from the release that
+takes this one). That makes it a major: a caller granting only `contents: read, packages: write`
+fails to start.
+
 ## Library layouts (v3.1)
 
 `devcontainer-run` runs `python3 tools/dev.py env` first when that file exists, so compose devcontainers

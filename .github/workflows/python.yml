@@ -3,9 +3,11 @@
 # Every job runs its command in the caller's committed devcontainer (RULE-0077) through the
 # devcontainer-run action: devcontainers/ci builds .devcontainer/devcontainer.json exactly as the
 # editor does (postCreateCommand included), reusing the image cached in ghcr.
-# Permissions: the caller grants `contents: read, packages: write`; each job keeps only what it needs.
-# Only `image` (push to main, merged code) writes the cache; PR code never holds a write token
-# (STD-021). GH_TOKEN in the gate is its read-only token, for zizmor's online audits.
+# Permissions: the caller grants `contents: read, packages: write, pull-requests: read`; each job
+# keeps only what it needs. Only `image` (push to main, merged code) writes the cache; PR code never
+# holds a write token (STD-021). GH_TOKEN in the gate is its read-only token, for zizmor's online
+# audits and for dk's changelog-fragments check, which asks for the PR of the merge commit under
+# test (its branch and labels): a private repo's token reads that only with `pull-requests: read`.
 name: python
 on:
   workflow_call:
@@ -61,6 +63,7 @@ jobs:
     permissions:
       contents: read
       packages: read
+      pull-requests: read # dk release check-fragments: the PR's branch and labels (template-core#117)
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
