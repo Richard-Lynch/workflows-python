@@ -7,7 +7,7 @@ MAKEFLAGS += --no-builtin-rules --no-print-directory
 .PHONY: help lint release repo-check repo-apply
 # devkit-core's `dk` (behaviour: `make release`), pinned by commit with its tag in the comment;
 # renovate.json5's git-tags manager bumps both.
-# renovate: datasource=git-tags depName=Richard-Lynch/devkit-core packageName=https://github.com/Richard-Lynch/devkit-core version=v0.5.0
+# renovate: datasource=git-tags depName=code-is-magic/devkit-core packageName=https://github.com/code-is-magic/devkit-core version=v0.5.0
 DEVKIT_CORE_REF := e75c2d76e56536d0ae73551ee4878504fbf1af84
 
 help: ## list targets (`make` alone)
@@ -21,7 +21,7 @@ lint: ## actionlint + zizmor over the workflows and actions, the owner check and
 
 release: ## host: release a green main (`dk release tag`; with self-pins, two passes: their PR, then the tag): VERSION=vX.Y.Z [ARGS=--dry-run]
 	$(if $(VERSION),,$(error VERSION is required, e.g. make release VERSION=v3.3.0))
-	uvx --from git+https://github.com/Richard-Lynch/devkit-core@$(DEVKIT_CORE_REF) --python 3.14 dk release tag $(VERSION) $(ARGS)
+	uvx --from git+https://github.com/code-is-magic/devkit-core@$(DEVKIT_CORE_REF) --python 3.14 dk release tag $(VERSION) $(ARGS)
 
 repo-check: ## diff GitHub's rulesets and settings against .github/ (read-only)
 	@python3 tools/repo.py check
