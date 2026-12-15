@@ -78,7 +78,7 @@ token) must be able to resolve the pinned tag here.
 ## Pins
 
 Third-party actions are SHA-pinned (version in a comment); `zizmor.yml` allows ref-pins only for
-`Richard-Lynch/*`. Check: `zizmor --offline .github/workflows` and `actionlint`.
+`code-is-magic/*`. Check: `zizmor --offline .github/workflows` and `actionlint`.
 
 ## Owner
 
