@@ -1,7 +1,7 @@
 # ci
 
 Reusable GitHub Actions workflows for repos generated from
-[template-python-app](https://github.com/Richard-Lynch/template-python-app). Callers pin an exact tag (`@vX.Y.Z`).
+template-python-app. Callers pin an exact tag (`@vX.Y.Z`).
 
 | ID | Workflow | What |
 | --- | --- | --- |
@@ -79,6 +79,14 @@ token) must be able to resolve the pinned tag here.
 
 Third-party actions are SHA-pinned (version in a comment); `zizmor.yml` allows ref-pins only for
 `Richard-Lynch/*`. Check: `zizmor --offline .github/workflows` and `actionlint`.
+
+## Owner
+
+The GitHub owner is named in one place, `OWNER` in `tools/owner.py`, and spelt out only in the files
+its `FILES` list holds (the workflows' pins of this repo's own action, the Makefile's devkit-core pin,
+the Renovate preset, the zizmor policy, this README). `make lint` fails on an owner literal anywhere
+else. Actions does not follow repo redirects for `uses:`, so moving the repo to another owner is
+`python3 tools/owner.py set <new-owner>` in a PR merged right after the transfer, then a release.
 
 ## Working here
 
