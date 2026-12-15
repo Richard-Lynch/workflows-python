@@ -92,13 +92,15 @@ class Switch(unittest.TestCase):
 
     def test_substitute_keeps_case_and_dual_lines(self) -> None:
         old = owner.OWNER
+        # a lowercase spelling (GHCR) stays lowercase; an all-lowercase old owner cannot tell them apart
+        lower = NEW.lower() if old != old.lower() else NEW
         text = (
             f"uses: {old}/x@v1\nimage: ghcr.io/{old.lower()}/x\n"
             f'match: ["/^{old}//", "/^{NEW}//"]\nnot-{old}-word\n'
         )
         self.assertEqual(
             owner.substitute(text, old, NEW),
-            f"uses: {NEW}/x@v1\nimage: ghcr.io/{NEW.lower()}/x\n"
+            f"uses: {NEW}/x@v1\nimage: ghcr.io/{lower}/x\n"
             f'match: ["/^{old}//", "/^{NEW}//"]\nnot-{old}-word\n',
         )
 
