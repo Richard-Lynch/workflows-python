@@ -88,6 +88,14 @@ the Renovate preset, the zizmor policy, this README). `make lint` fails on an ow
 else. Actions does not follow repo redirects for `uses:`, so moving the repo to another owner is
 `python3 tools/owner.py set <new-owner>` in a PR merged right after the transfer, then a release.
 
+## Owner
+
+The GitHub owner is named in one place, `OWNER` in `tools/owner.py`, and spelt out only in the files
+its `FILES` list holds (the workflows' pins of this repo's own action, the Makefile's devkit-core pin,
+the Renovate preset, the zizmor policy, this README). `make lint` fails on an owner literal anywhere
+else. Actions does not follow repo redirects for `uses:`, so moving the repo to another owner is
+`python3 tools/owner.py set <new-owner>` in a PR merged right after the transfer, then a release.
+
 ## Working here
 
 `make` lists the targets. `make lint` is exactly what CI runs; `make repo-check` / `make repo-apply`
